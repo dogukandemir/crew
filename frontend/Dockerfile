@@ -6,7 +6,7 @@ COPY . .
 ARG VITE_API_BASE=http://127.0.0.1:8787
 ENV VITE_API_BASE=$VITE_API_BASE
 RUN npm run build
-FROM nginx:1.30-alpine@sha256:3bc3836dc0be3b811f238210360bf8e7ca8a2d0effdae46160bf1f3578710051
+FROM nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
 # Non-root at runtime with the same numeric identity the other Crew images use.
 # nginx needs a writable pid and temp paths, so the main config moves them under
 # /tmp; the server block in conf.d is unchanged and listens on 5173.
